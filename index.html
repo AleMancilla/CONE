@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONE — Objetos impresos en 3D para una vida con diseño</title>
+<meta name="description" content="CONE. Piezas exclusivas, funcionales y sostenibles, creadas con tecnología 3D y pasión por el detalle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17181c;
+    --bg:#f4f1ec;
+    --card:#ffffff;
+    --panel:#faf8f4;
+    --line:#e6e1d8;
+    --navy:#141d33;
+    --navy-2:#1b2745;
+    --muted:#7a776f;
+    --accent:#2e4a8f;
+    --radius:14px;
+    --serif:'Playfair Display',serif;
+    --sans:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:var(--sans);cursor:pointer}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+  svg{display:block}
+
+  /* ---------- NAV ---------- */
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(244,241,236,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.02em}
+  .logo svg{width:26px;height:26px}
+  .nav-links{display:flex;gap:34px;font-size:14.5px}
+  .nav-links a{padding:6px 2px;color:#3c3b37;position:relative}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ink);border-radius:2px}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-icons{display:flex;align-items:center;gap:20px}
+  .nav-icons button{background:none;border:none;position:relative;padding:4px;color:var(--ink)}
+  .cart-badge{position:absolute;top:-4px;right:-6px;background:var(--ink);color:#fff;font-size:9px;font-weight:600;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- HERO ---------- */
+  .hero{display:grid;grid-template-columns:420px 1fr;gap:48px;align-items:center;padding:56px 0 40px}
+  .hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .hero-eyebrow span:first-child{width:34px;height:2px;background:var(--accent)}
+  .hero-eyebrow span:last-child{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.6}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.2vw,54px);line-height:1.12;letter-spacing:-.01em}
+  .hero-sub{color:var(--muted);font-size:15px;max-width:360px;margin-top:20px;font-weight:300}
+  .hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .btn-dark{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:none;padding:14px 26px;border-radius:8px;font-size:14px;font-weight:500;transition:background .25s}
+  .btn-dark:hover{background:#000}
+  .btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1px solid #c9c4b9;padding:14px 26px;border-radius:8px;font-size:14px;font-weight:500;transition:all .25s}
+  .btn-outline:hover{border-color:var(--ink)}
+  .hero-visual{position:relative;border-radius:0 0 0 40px;overflow:hidden;aspect-ratio:16/8.2;background:linear-gradient(160deg,#e8ddc9,#c9b896 55%,#a08a66)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- FEATURES STRIP ---------- */
+  .features{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 40px}
+  .feature{display:flex;gap:14px;align-items:flex-start;padding:24px 26px}
+  .feature + .feature{border-left:1px solid var(--line)}
+  .feature svg{width:30px;height:30px;flex:none;stroke:var(--ink);opacity:.85}
+  .feature h4{font-size:13.5px;font-weight:600;margin-bottom:3px}
+  .feature p{font-size:12.5px;color:var(--muted);font-weight:300;line-height:1.45}
+
+  /* ---------- MAIN: SIDEBAR + PRODUCTS ---------- */
+  .shop{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:start;margin-bottom:40px}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+  .side h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2}
+  .side .underline{width:34px;height:2px;background:var(--accent);margin:14px 0 22px}
+  .coll{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px;transition:box-shadow .25s,transform .25s}
+  .coll:hover{box-shadow:0 6px 18px rgba(23,24,28,.08);transform:translateY(-1px)}
+  .coll-img{width:64px;height:64px;border-radius:9px;overflow:hidden;flex:none;background:linear-gradient(150deg,#ddd2bd,#b6a684)}
+  .coll-img img{width:100%;height:100%;object-fit:cover}
+  .coll h5{font-size:14px;font-weight:600}
+  .coll p{font-size:12px;color:var(--muted);font-weight:300;line-height:1.35}
+  .coll .chev{margin-left:auto;color:#b0aba0;flex:none}
+
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .product{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .3s,transform .3s}
+  .product:hover{box-shadow:0 12px 28px rgba(23,24,28,.1);transform:translateY(-2px)}
+  .p-img{position:relative;aspect-ratio:1/1.05;overflow:hidden;background:linear-gradient(160deg,#e3dac8,#bcac8c)}
+  .p-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .product:hover .p-img img{transform:scale(1.04)}
+  .fav{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);border:none;display:flex;align-items:center;justify-content:center;color:#55534d;transition:color .2s}
+  .fav:hover{color:#c0392b}
+  .p-info{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 18px;gap:10px}
+  .p-info h3{font-size:14.5px;font-weight:500}
+  .p-info .price{font-size:14px;font-weight:600;margin-top:3px}
+  .add-cart{width:40px;height:40px;border-radius:50%;background:var(--ink);border:none;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;transition:background .25s}
+  .add-cart:hover{background:var(--accent)}
+
+  /* ---------- CTA BANNER ---------- */
+  .banner{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--navy),var(--navy-2));border-radius:var(--radius);color:#fff;display:flex;align-items:center;gap:28px;padding:34px 40px;margin-bottom:40px;flex-wrap:wrap}
+  .banner::before{content:'';position:absolute;left:-60px;top:-120px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.07);box-shadow:0 0 0 28px rgba(255,255,255,.03),0 0 0 60px rgba(255,255,255,.02)}
+  .banner-icon{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex:none}
+  .banner-icon svg{width:26px;height:26px;stroke:#fff}
+  .banner h2{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.25}
+  .banner .b-sub{margin-left:auto;font-size:13px;color:#b9c0d4;max-width:250px;font-weight:300}
+  .btn-light{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border:none;padding:14px 24px;border-radius:8px;font-size:13.5px;font-weight:600;flex:none;transition:transform .2s}
+  .btn-light:hover{transform:translateY(-1px)}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;align-items:center;gap:36px;padding:38px 44px;margin-bottom:56px;flex-wrap:wrap}
+  .t-mark{font-family:var(--serif);font-size:72px;line-height:.6;color:var(--accent);flex:none;margin-top:18px}
+  .t-quote{flex:1;min-width:260px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.5;color:#2c2b27}
+  .t-who{display:flex;align-items:center;gap:16px;flex:none}
+  .t-who .avatar{width:76px;height:76px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#c9bda3,#93835f);flex:none}
+  .t-who .avatar img{width:100%;height:100%;object-fit:cover}
+  .t-who h5{font-size:15px;font-weight:600}
+  .t-who p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .t-who .underline{width:30px;height:2px;background:var(--accent);margin-top:10px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#101114;color:#9c9a94;font-weight:300}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:44px;padding:56px 0 44px}
+  .foot .logo{color:#fff;font-size:21px;margin-bottom:14px}
+  .foot .logo svg{stroke:#fff}
+  .foot-desc{font-size:13px;max-width:250px;line-height:1.6}
+  .socials{display:flex;gap:16px;margin-top:20px}
+  .socials a{color:#c5c3bd;opacity:.8;transition:opacity .2s}
+  .socials a:hover{opacity:1}
+  .foot h4{color:#fff;font-size:13.5px;font-weight:600;margin-bottom:16px}
+  .foot ul{list-style:none}
+  .foot li{margin-bottom:10px;font-size:13px}
+  .foot li a:hover{color:#fff}
+  .pays{display:flex;flex-wrap:wrap;gap:8px}
+  .pay{background:#fff;color:#1a1a1a;border-radius:5px;font-size:10.5px;font-weight:700;padding:6px 10px;letter-spacing:.02em;display:flex;align-items:center;min-height:26px}
+  .pay.dark{background:#26272b;color:#fff;border:1px solid #3a3b40}
+  .foot-bottom{border-top:1px solid #232428;padding:20px 0;text-align:center;font-size:12px;color:#6f6e69}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  @media(max-width:1080px){
+    .products{grid-template-columns:repeat(2,1fr)}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .feature:nth-child(3){border-left:none;border-top:1px solid var(--line)}
+    .feature:nth-child(4){border-top:1px solid var(--line)}
+    .foot{grid-template-columns:1fr 1fr;gap:36px}
+  }
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .hero{grid-template-columns:1fr;padding-top:36px}
+    .hero-visual{border-radius:var(--radius);aspect-ratio:4/3}
+    .shop{grid-template-columns:1fr}
+    .banner .b-sub{margin-left:0}
+    .testimonial{padding:28px}
+  }
+  @media(max-width:560px){
+    .products{grid-template-columns:1fr}
+    .features{grid-template-columns:1fr}
+    .feature + .feature{border-left:none;border-top:1px solid var(--line)}
+    .foot{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<div class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17h16M6 13.5h12M8 10h8M10 6.5h4"/></svg>
+      CONE
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active">Inicio</a>
+      <a href="#colecciones">Colecciones</a>
+      <a href="#personaliza">Personaliza</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#nosotros">Nosotros</a>
+    </div>
+    <div class="nav-icons">
+      <button aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+      <button aria-label="Mi cuenta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></button>
+      <button aria-label="Carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="cart-badge">0</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow"><span></span><span></span></div>
+      <h1>Objetos impresos en 3D para una vida con diseño</h1>
+      <p class="hero-sub">Piezas exclusivas, funcionales y sostenibles, creadas con tecnología 3D y pasión por el detalle para transformar tu día a día.</p>
+      <div class="hero-actions">
+        <a class="btn-dark" href="#colecciones">Explorar colección <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></a>
+        <a class="btn-outline" href="#personaliza">Personalizar diseño <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop" alt="Colección de objetos impresos en 3D sobre una mesa" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features reveal">
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/><path d="M12 22V12M4 6.5 12 12l8-5.5"/></svg>
+      <div><h4>Hecho a pedido</h4><p>Fabricamos especialmente para ti.</p></div>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4c-9 0-14 4-14 11 0 2 .6 3.7 1.5 5C8 14 12 10 17 8c-4 3-8 7-9.5 12C15 21 19 15 19 4Z"/></svg>
+      <div><h4>Materiales responsables</h4><p>Filamentos de alta calidad y bajo impacto.</p></div>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/></svg>
+      <div><h4>Diseño exclusivo</h4><p>Piezas únicas, creadas con visión y propósito.</p></div>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h13v9H1zM14 11h4l4 3v3h-8z"/><circle cx="5.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+      <div><h4>Envíos seguros</h4><p>Empaque premium y seguimiento en cada pedido.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section class="shop" id="colecciones">
+    <aside class="side reveal">
+      <h2>Colecciones destacadas</h2>
+      <div class="underline"></div>
+      <a class="coll" href="#">
+        <div class="coll-img"><img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?q=80&w=300&auto=format&fit=crop" alt="Iluminación" loading="lazy" onerror="this.style.display='none'"></div>
+        <div><h5>Iluminación</h5><p>Luz que transforma ambientes.</p></div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="coll" href="#">
+        <div class="coll-img"><img src="https://images.unsplash.com/photo-1518331647614-7a1f04cd34cf?q=80&w=300&auto=format&fit=crop" alt="Geek y Cine" loading="lazy" onerror="this.style.display='none'"></div>
+        <div><h5>Geek &amp; Cine</h5><p>Para fans que viven su pasión.</p></div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="coll" href="#" style="margin-bottom:0">
+        <div class="coll-img"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=300&auto=format&fit=crop" alt="Hogar y escritorio" loading="lazy" onerror="this.style.display='none'"></div>
+        <div><h5>Hogar y escritorio</h5><p>Diseño funcional para tu espacio.</p></div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </aside>
+
+    <div class="products" id="novedades">
+      <div class="product reveal">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=800&auto=format&fit=crop" alt="Lámpara Escultural" loading="lazy" onerror="this.style.display='none'">
+          <button class="fav" aria-label="Favorito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8c0 5.5-8 11-8 11Z"/></svg></button>
+        </div>
+        <div class="p-info">
+          <div><h3>Lámpara Escultural</h3><p class="price">Bs 520</p></div>
+          <button class="add-cart" aria-label="Agregar al carrito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?q=80&w=800&auto=format&fit=crop" alt="Palomera Geométrica" loading="lazy" onerror="this.style.display='none'">
+          <button class="fav" aria-label="Favorito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8c0 5.5-8 11-8 11Z"/></svg></button>
+        </div>
+        <div class="p-info">
+          <div><h3>Palomera Geométrica</h3><p class="price">Bs 310</p></div>
+          <button class="add-cart" aria-label="Agregar al carrito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=800&auto=format&fit=crop" alt="Organizador Modular" loading="lazy" onerror="this.style.display='none'">
+          <button class="fav" aria-label="Favorito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8c0 5.5-8 11-8 11Z"/></svg></button>
+        </div>
+        <div class="p-info">
+          <div><h3>Organizador Modular</h3><p class="price">Bs 280</p></div>
+          <button class="add-cart" aria-label="Agregar al carrito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=800&auto=format&fit=crop" alt="Lámpara Luna 3D" loading="lazy" onerror="this.style.display='none'">
+          <button class="fav" aria-label="Favorito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5S4 15 4 9.5A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8c0 5.5-8 11-8 11Z"/></svg></button>
+        </div>
+        <div class="p-info">
+          <div><h3>Lámpara Luna 3D</h3><p class="price">Bs 450</p></div>
+          <button class="add-cart" aria-label="Agregar al carrito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="banner reveal" id="personaliza">
+    <div class="banner-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 6.5v11L12 22 4 17.5v-11L12 2Z"/><path d="M12 22V12M4 6.5 12 12l8-5.5"/></svg>
+    </div>
+    <h2>¿Tienes una idea?<br>La convertimos en una pieza única.</h2>
+    <p class="b-sub">Cuéntanos tu proyecto y nuestro equipo de diseño lo hará realidad.</p>
+    <a class="btn-light" href="mailto:hola@cone.studio?subject=Diseño%20personalizado">Solicitar diseño personalizado <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></a>
+  </section>
+
+  <!-- ============ TESTIMONIAL ============ -->
+  <section class="testimonial reveal" id="nosotros">
+    <div class="t-mark">&ldquo;</div>
+    <p class="t-quote">CONE transformó por completo mi espacio. Cada pieza tiene carácter, calidad y un diseño que no encuentras en ningún otro lugar."</p>
+    <div class="t-who">
+      <div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop" alt="Retrato de Alejandro R." loading="lazy" onerror="this.style.display='none'"></div>
+      <div>
+        <h5>Alejandro R.</h5>
+        <p>Arquitecto &amp; Diseñador</p>
+        <div class="underline"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 17h16M6 13.5h12M8 10h8M10 6.5h4"/></svg>
+          CONE
+        </a>
+        <p class="foot-desc">Diseñamos y fabricamos objetos impresos en 3D que elevan tu espacio y tu estilo.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V5h-3a4 4 0 0 0-4 4v2H7v3h3v7h3v-7h3l1-3h-4V9a1 1 0 0 1 1-1Z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.1 1.7 3.5 4 3.7v3c-1.6 0-3-.5-4-1.3v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .7 0 1 .1v3.1a2.8 2.8 0 1 0 1.9 2.7V3h3Z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#colecciones">Colecciones</a></li>
+          <li><a href="#novedades">Novedades</a></li>
+          <li><a href="#personaliza">Personaliza tu diseño</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Envíos y entregas</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+          <li><a href="mailto:hola@cone.studio">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#">Sostenibilidad</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="/privacy">Política de privacidad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Medios de pago</h4>
+        <div class="pays">
+          <span class="pay" style="color:#1a1f71;font-style:italic">VISA</span>
+          <span class="pay" style="color:#eb001b">MasterCard</span>
+          <span class="pay" style="color:#016fd0">AMEX</span>
+          <span class="pay" style="color:#003087">PayPal</span>
+          <span class="pay dark">QR Simple</span>
+          <span class="pay" style="color:#00377b">Tigo Money</span>
+          <span class="pay dark">Transferencia</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 CONE. Todos los derechos reservados. · <a href="/privacy" style="text-decoration:underline">Política de privacidad</a></div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
